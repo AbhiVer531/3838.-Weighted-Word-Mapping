@@ -1,0 +1,15 @@
+class Solution:
+    def mapWordWeights(self, words: List[str], weights: List[int]) -> str:
+        arr = []
+        for word in words:
+            total = 0
+            for letter in word:
+                index = ord(letter) - ord('a')
+                total = total + weights[index]
+            slot = total % 26
+            arr.append(slot)
+        newArr = []
+        for num in arr:
+            newChar = chr(ord('z') - num)
+            newArr.append(newChar)
+        return "".join(newArr)
